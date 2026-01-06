@@ -1,0 +1,437 @@
+/* ==================== VARIABLES PANEL ==================== */
+.variables-panel {
+    width: 220px;
+    min-width: 220px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.variables-panel>h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.variables-list {
+    flex: 1;
+    min-height: 100px;
+    margin-bottom: 12px;
+}
+
+.variable-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.variable-item:hover {
+    border-color: var(--accent-primary);
+}
+
+.variable-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.variable-name {
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 12px;
+    color: var(--accent-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.variable-value {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+.variable-delete {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 2px 4px;
+    font-size: 12px;
+    opacity: 0;
+    transition: var(--transition-fast);
+}
+
+.variable-item:hover .variable-delete {
+    opacity: 1;
+}
+
+.variable-delete:hover {
+    color: var(--accent-danger);
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.panel-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 16px 0;
+}
+
+/* ==================== COMMAND HELP ==================== */
+.command-help {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.help-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.help-item:hover {
+    border-color: var(--accent-primary);
+    background: var(--bg-tertiary);
+}
+
+.help-item code {
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 11px;
+    color: var(--accent-success);
+    background: rgba(16, 185, 129, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.help-item span {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ==================== TERMINAL EDITOR ==================== */
+.terminal-editor {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.terminal-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-editor-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.terminal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shell-select {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* ==================== TERMINAL CODE CONTAINER ==================== */
+.terminal-code-container {
+    flex: 1;
+    display: flex;
+    background: #0d1117;
+    border-bottom: 1px solid var(--border-color);
+    overflow: hidden;
+    min-height: 200px;
+}
+
+.line-numbers {
+    padding: 16px 12px;
+    background: #161b22;
+    color: #6e7681;
+    font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: right;
+    user-select: none;
+    border-right: 1px solid #30363d;
+    min-width: 40px;
+}
+
+.terminal-code {
+    flex: 1;
+    padding: 16px;
+    background: #0d1117;
+    color: #c9d1d9;
+    border: none;
+    resize: none;
+    font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    outline: none;
+    overflow: auto;
+}
+
+.terminal-code::placeholder {
+    color: #484f58;
+}
+
+.terminal-code::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.terminal-code::-webkit-scrollbar-track {
+    background: #161b22;
+}
+
+.terminal-code::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 4px;
+}
+
+/* ==================== TERMINAL OUTPUT ==================== */
+.terminal-output-container {
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    background: #0d1117;
+}
+
+.terminal-output-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+}
+
+.terminal-output-header h4 {
+    font-size: 12px;
+    font-weight: 500;
+    color: #8b949e;
+}
+
+.output-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.execution-status {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.execution-status.running {
+    background: rgba(246, 185, 59, 0.2);
+    color: #f6b93b;
+}
+
+.execution-status.success {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.execution-status.error {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.btn-tiny {
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+.terminal-output {
+    flex: 1;
+    padding: 12px 16px;
+    margin: 0;
+    background: #0d1117;
+    color: #8b949e;
+    font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.terminal-output .stdout {
+    color: #c9d1d9;
+}
+
+.terminal-output .stderr {
+    color: #f85149;
+}
+
+.terminal-output .command {
+    color: #58a6ff;
+}
+
+/* ==================== EXECUTION PANEL ==================== */
+.execution-panel {
+    width: 240px;
+    min-width: 240px;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.execution-panel>h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.execution-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.btn-run {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 14px;
+    justify-content: center;
+}
+
+.btn-run:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.execution-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-primary);
+}
+
+/* ==================== SCHEDULE OPTIONS ==================== */
+.schedule-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.schedule-select {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.schedule-input {
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.schedule-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==================== LAST EXECUTION ==================== */
+.last-execution {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 12px;
+}
+
+.last-execution .hint {
+    text-align: center;
+    margin: 0;
+}
+
+.last-execution-info {
+    font-size: 12px;
+}
+
+.last-execution-info .label {
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.last-execution-info .value {
+    color: var(--text-primary);
+    font-family: 'Monaco', 'Menlo', monospace;
+}
+
+.last-execution-info .status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.last-execution-info .status.success {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.last-execution-info .status.error {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}

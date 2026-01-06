@@ -1,0 +1,17 @@
+{
+    "users": [
+        {
+            "username": "admin",
+            "password": "admin123",
+            "email": "admin@rebbot.com",
+            "role": "admin"
+        },
+        {
+            "username": "demo",
+            "password": "demo123",
+            "email": "demo@rebbot.com",
+            "role": "user"
+        }
+    ],
+    "_note": "Passwords are stored in plain text (DEVELOPMENT ONLY). Default: admin/admin123, demo/demo123"
+}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+    <title>Reb Bot - Kural Motoru</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/sidebar.css">
+    <link rel="stylesheet" href="styles/editor.css">
+    <link rel="stylesheet" href="styles/terminal.css">
+    <link rel="stylesheet" href="styles/modal.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Title Bar (Windows/Linux için) -->
+        <div id="title-bar" class="title-bar">
+            <div class="title-bar-drag">
+                <span class="app-icon">🤖</span>
+                <span class="app-title">Reb Bot - Kural Motoru</span>
+            </div>
+            <div class="title-bar-controls">
+                <button class="title-btn minimize">─</button>
+                <button class="title-btn maximize">□</button>
+                <button class="title-btn close">✕</button>
+            </div>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div class="main-container">
+            <!-- Sol Sidebar - Bot Listesi -->
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <h2>📁 Botlarım</h2>
+                    <button id="btn-add-bot" class="btn-icon" title="Yeni Bot Ekle">
+                        <span>➕</span>
+                    </button>
+                </div>
+
+                <div class="sidebar-search">
+                    <input type="text" id="search-bots" placeholder="🔍 Bot ara...">
+                </div>
+
+                <div id="bot-list" class="bot-list">
+                    <!-- Bot listesi JavaScript ile doldurulacak -->
+                    <div class="empty-state">
+                        <span class="empty-icon">🤖</span>
+                        <p>Henüz bot oluşturmadınız</p>
+                        <button id="btn-create-first-bot" class="btn-primary">
+                            İlk Botunuzu Oluşturun
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <button id="btn-import-bot" class="btn-secondary" title="Bot İçe Aktar">
+                        📥 İçe Aktar
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Sağ Ana Alan -->
+            <main id="main-content" class="main-content">
+                <!-- Hoş Geldiniz Ekranı -->
+                <div id="welcome-screen" class="welcome-screen">
+                    <div class="welcome-content">
+                        <h1>🤖 Reb Bot Kural Motoru</h1>
+                        <p>Görsel sürükle-bırak arayüzü ile kolayca kurallar oluşturun</p>
+
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <span class="feature-icon">⚡</span>
+                                <h3>IF / THEN Mantığı</h3>
+                                <p>Koşullu kurallar ile akıllı iş akışları</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">🎨</span>
+                                <h3>Sürükle & Bırak</h3>
+                                <p>Kod yazmadan görsel programlama</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">🔒</span>
+                                <h3>Şifreli Depolama</h3>
+                                <p>Botlarınız güvenle şifrelenir</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">📦</span>
+                                <h3>İçe/Dışa Aktar</h3>
+                                <p>Botlarınızı paylaşın ve yedekleyin</p>
+                            </div>
+                        </div>
+
+                        <button id="btn-welcome-create" class="btn-primary btn-large">
+                            ➕ Yeni Bot Oluştur
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bot Editörü -->
+                <div id="bot-editor" class="bot-editor hidden">
+                    <!-- Editör Toolbar -->
+                    <div class="editor-toolbar">
+                        <div class="toolbar-left">
+                            <span id="editor-bot-icon" class="bot-icon-large">🤖</span>
+                            <div class="bot-info">
+                                <input type="text" id="editor-bot-name" class="bot-name-input" placeholder="Bot Adı">
+                                <input type="text" id="editor-bot-desc" class="bot-desc-input"
+                                    placeholder="Açıklama ekleyin...">
+                                <div class="api-key-display">
+                                    <span class="api-key-label">🔑 API Key:</span>
+                                    <code id="bot-api-key" class="api-key-code">-</code>
+                                    <button id="btn-copy-api-key" class="btn-icon" title="Kopyala">📋</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="toolbar-right">
+                            <button id="btn-export-bot" class="btn-secondary" title="Dışa Aktar">
+                                📤 Dışa Aktar
+                            </button>
+                            <button id="btn-save-bot" class="btn-primary" title="Kaydet">
+                                💾 Kaydet
+                            </button>
+                            <button id="btn-delete-bot" class="btn-danger" title="Sil">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Editör Ana Alanı -->
+                    <div class="editor-body">
+                        <!-- Sol Panel - Değişkenler & Yardım -->
+                        <div class="variables-panel">
+                            <h3>📦 Değişkenler</h3>
+                            <div class="variables-list" id="variables-list">
+                                <!-- Değişkenler JavaScript ile doldurulacak -->
+                            </div>
+                            <button id="btn-add-variable" class="btn-secondary btn-small">
+                                ➕ Değişken Ekle
+                            </button>
+
+                            <div class="panel-divider"></div>
+
+                            <h3>📚 Komut Yardımı</h3>
+                            <div class="command-help">
+                                <div class="help-item" data-snippet="curl -s ">
+                                    <code>curl</code>
+                                    <span>HTTP istekleri</span>
+                                </div>
+                                <div class="help-item" data-snippet=" | jq '.'">
+                                    <code>jq</code>
+                                    <span>JSON işleme</span>
+                                </div>
+                                <div class="help-item" data-snippet="echo ">
+                                    <code>echo</code>
+                                    <span>Çıktı yazdır</span>
+                                </div>
+                                <div class="help-item" data-snippet="if [ ]; then\n  \nfi">
+                                    <code>if/then/fi</code>
+                                    <span>Koşul bloğu</span>
+                                </div>
+                                <div class="help-item" data-snippet="for i in ; do\n  \ndone">
+                                    <code>for/do/done</code>
+                                    <span>Döngü</span>
+                                </div>
+                                <div class="help-item" data-snippet="sleep ">
+                                    <code>sleep</code>
+                                    <span>Bekle</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Orta Panel - Terminal Kod Editörü -->
+                        <div class="terminal-editor">
+                            <div class="terminal-editor-header">
+                                <h3>💻 Terminal Kodu</h3>
+                                <div class="terminal-actions">
+                                    <select id="shell-type" class="shell-select">
+                                        <option value="bash">Bash</option>
+                                        <option value="zsh">Zsh</option>
+                                        <option value="sh">Sh</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="terminal-code-container">
+                                <div class="line-numbers" id="line-numbers">1</div>
+                                <textarea id="terminal-code" class="terminal-code"
+                                    placeholder="#!/bin/bash&#10;&#10;# Terminal komutlarınızı buraya yazın&#10;&#10;# Örnek: API'den veri çek&#10;RESPONSE=$(curl -s https://api.example.com/stock)&#10;STOK=$(echo $RESPONSE | jq '.quantity')&#10;&#10;# Koşullu çalıştırma&#10;if [ $STOK -lt 10 ]; then&#10;  echo 'Stok kritik seviyede!'&#10;  curl -X POST https://api.example.com/alert&#10;else&#10;  echo 'Stok yeterli: '$STOK&#10;fi"
+                                    spellcheck="false"></textarea>
+                            </div>
+
+                            <div class="terminal-output-container">
+                                <div class="terminal-output-header">
+                                    <h4>📤 Çıktı</h4>
+                                    <div class="output-actions">
+                                        <span id="execution-status" class="execution-status"></span>
+                                        <button id="btn-clear-output" class="btn-icon btn-tiny"
+                                            title="Temizle">✕</button>
+                                    </div>
+                                </div>
+                                <pre id="terminal-output"
+                                    class="terminal-output">$ Kodu çalıştırmak için "▶️ Çalıştır" butonuna tıklayın</pre>
+                            </div>
+                        </div>
+
+                        <!-- Sağ Panel - Çalıştırma & Kontrol -->
+                        <div id="execution-panel" class="execution-panel">
+                            <h3>🚀 Çalıştır</h3>
+
+                            <div class="execution-controls">
+                                <button id="btn-run-bot" class="btn-primary btn-run">
+                                    ▶️ Çalıştır
+                                </button>
+                                <button id="btn-stop-bot" class="btn-danger btn-run" disabled>
+                                    ⏹️ Durdur
+                                </button>
+                            </div>
+
+                            <div class="execution-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="opt-verbose"> Detaylı çıktı
+                                </label>
+                            </div>
+
+                            <div class="panel-divider"></div>
+
+                            <h3>⏱️ Zamanlama</h3>
+                            <div class="schedule-options">
+                                <select id="schedule-type" class="schedule-select">
+                                    <option value="manual">Manuel</option>
+                                    <option value="interval">Aralıklı</option>
+                                    <option value="cron">Cron</option>
+                                </select>
+                                <input type="text" id="schedule-value" class="schedule-input"
+                                    placeholder="Örn: 5m, 1h, */5 * * * *" disabled>
+                            </div>
+
+                            <div class="panel-divider"></div>
+
+                            <h3>📊 Son Çalışma</h3>
+                            <div id="last-execution" class="last-execution">
+                                <p class="hint">Henüz çalıştırılmadı</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bot Oluşturma Modal -->
+    <div id="modal-create-bot" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🤖 Yeni Bot Oluştur</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="new-bot-name">Bot Adı</label>
+                    <input type="text" id="new-bot-name" placeholder="Örn: Stok Kontrol Botu">
+                </div>
+                <div class="form-group">
+                    <label for="new-bot-desc">Açıklama</label>
+                    <textarea id="new-bot-desc" placeholder="Bu bot ne yapar?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>İkon Seçin</label>
+                    <div class="icon-picker" id="icon-picker">
+                        <span class="icon-option selected" data-icon="🤖">🤖</span>
+                        <span class="icon-option" data-icon="⚡">⚡</span>
+                        <span class="icon-option" data-icon="🔧">🔧</span>
+                        <span class="icon-option" data-icon="📊">📊</span>
+                        <span class="icon-option" data-icon="📦">📦</span>
+                        <span class="icon-option" data-icon="🔔">🔔</span>
+                        <span class="icon-option" data-icon="🎯">🎯</span>
+                        <span class="icon-option" data-icon="🚀">🚀</span>
+                        <span class="icon-option" data-icon="💡">💡</span>
+                        <span class="icon-option" data-icon="🛒">🛒</span>
+                        <span class="icon-option" data-icon="📧">📧</span>
+                        <span class="icon-option" data-icon="🔒">🔒</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Renk Seçin</label>
+                    <div class="color-picker" id="color-picker">
+                        <span class="color-option selected" data-color="#4a90d9" style="background: #4a90d9;"></span>
+                        <span class="color-option" data-color="#e74c3c" style="background: #e74c3c;"></span>
+                        <span class="color-option" data-color="#2ecc71" style="background: #2ecc71;"></span>
+                        <span class="color-option" data-color="#f39c12" style="background: #f39c12;"></span>
+                        <span class="color-option" data-color="#9b59b6" style="background: #9b59b6;"></span>
+                        <span class="color-option" data-color="#1abc9c" style="background: #1abc9c;"></span>
+                        <span class="color-option" data-color="#34495e" style="background: #34495e;"></span>
+                        <span class="color-option" data-color="#e91e63" style="background: #e91e63;"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-create" class="btn-secondary">İptal</button>
+                <button id="btn-confirm-create" class="btn-primary">Oluştur</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Değişken Ekleme Modal -->
+    <div id="modal-add-variable" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>📦 Değişken Ekle</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="var-name">Değişken Adı</label>
+                    <input type="text" id="var-name" placeholder="Örn: API_URL">
+                </div>
+                <div class="form-group">
+                    <label for="var-value">Değer</label>
+                    <input type="text" id="var-value" placeholder="Örn: https://api.example.com">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-variable" class="btn-secondary">İptal</button>
+                <button id="btn-confirm-variable" class="btn-primary">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Silme Onay Modal -->
+    <div id="modal-confirm-delete" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>⚠️ Botu Sil</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Bu botu silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-delete" class="btn-secondary">İptal</button>
+                <button id="btn-confirm-delete" class="btn-danger">Sil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Bildirimleri -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/terminal.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+
+</html>

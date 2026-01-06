@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reb Bot API Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <div id="loginSection" class="section active">
+            <div class="card login-card">
+                <h1>🤖 Reb Bot API</h1>
+                <p class="subtitle">Dashboard'a giriş yapın</p>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Kullanıcı Adı</label>
+                        <input type="text" id="username" placeholder="admin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Şifre</label>
+                        <input type="password" id="password" placeholder="admin123" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Giriş Yap</button>
+
+                    <div id="loginError" class="error hidden"></div>
+                </form>
+
+                <div class="hint">
+                    💡 Default: admin / admin123
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="section">
+            <div class="header">
+                <div>
+                    <h1>🤖 Reb Bot Dashboard</h1>
+                    <p class="user-info">Hoş geldin, <span id="currentUser"></span></p>
+                </div>
+                <button id="logoutBtn" class="btn btn-secondary">Çıkış Yap</button>
+            </div>
+
+            <!-- Bots List -->
+            <div class="card">
+                <h2>📋 Botlarım</h2>
+                <div id="botsList" class="bots-grid">
+                    <div class="loading">Botlar yükleniyor...</div>
+                </div>
+            </div>
+
+            <!-- Execution Details -->
+            <div id="executionDetails" class="card hidden">
+                <h2>🚀 Çalıştırma Detayları</h2>
+
+                <div class="detail-section">
+                    <h3>📡 Request Bilgileri</h3>
+                    <div class="info-block">
+                        <div class="info-row">
+                            <span class="label">URL:</span>
+                            <code id="requestUrl" class="value"></code>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Method:</span>
+                            <code class="value">POST</code>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Body:</span>
+                            <pre id="requestBody" class="code-block"></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📥 Response</h3>
+                    <div class="info-block">
+                        <div class="info-row">
+                            <span class="label">Status:</span>
+                            <span id="responseStatus" class="badge"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Response Data:</span>
+                            <pre id="responseData" class="code-block"></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📝 Execution Output</h3>
+                    <div class="output-container">
+                        <div id="executionOutput" class="output"></div>
+                        <div id="executionError" class="output error-output"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

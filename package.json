@@ -1,0 +1,72 @@
+{
+    "name": "reb-bot-rule-engine",
+    "version": "1.0.0",
+    "description": "Görsel Kural Motoru - Sürükle Bırak Bot Editörü",
+    "main": "src/main/main.js",
+    "scripts": {
+        "start": "electron .",
+        "dev": "electron . --enable-logging",
+        "dev:api": "cd api && node src/server.js",
+        "dev:all": "concurrently \"npm run dev:api\" \"npm run dev\" --names \"API,ELECTRON\" --prefix-colors \"cyan,magenta\"",
+        "build": "electron-builder --mac --win --linux",
+        "build:mac": "electron-builder --mac",
+        "build:win": "electron-builder --win",
+        "build:linux": "electron-builder --linux",
+        "build:all": "npm run build"
+    },
+    "keywords": [
+        "electron",
+        "rule-engine",
+        "bot",
+        "visual-programming",
+        "drag-drop"
+    ],
+    "author": "Reb",
+    "license": "MIT",
+    "devDependencies": {
+        "electron": "^28.0.0",
+        "electron-builder": "^24.9.1"
+    },
+    "dependencies": {
+        "concurrently": "^8.2.2",
+        "crypto-js": "^4.2.0",
+        "uuid": "^9.0.1"
+    },
+    "build": {
+        "appId": "com.reb.bot.ruleengine",
+        "productName": "Reb Bot",
+        "directories": {
+            "output": "dist",
+            "buildResources": "build"
+        },
+        "files": [
+            "src/**/*",
+            "data/**/*",
+            "package.json"
+        ],
+        "mac": {
+            "category": "public.app-category.developer-tools",
+            "target": [
+                "dmg",
+                "zip"
+            ]
+        },
+        "win": {
+            "target": [
+                "nsis",
+                "portable"
+            ]
+        },
+        "linux": {
+            "target": [
+                "AppImage",
+                "deb"
+            ],
+            "category": "Development"
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true
+        }
+    }
+}
